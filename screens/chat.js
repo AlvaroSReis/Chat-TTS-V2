@@ -16,115 +16,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import socket from '../services/service.js'
 
-/*
-export default class Chat extends Component {
-  constructor (props) {
-    super(props)
-    ;(this.message_state = {
-      chatMessage: '',
-      chatMessages: []
-    }),
-      (this.state = {
-        connected: socket.connected,
-        currentTransport: socket.connected
-          ? socket.io.engine.transport.name
-          : '-',
-        lastMessage: ''
-      })
-    this.clear_textimput = {
-      text: ''
-    }
-  }
-
-  componentDidMount () {
-    socket.on('connection', () => this.onConnectionStateUpdate())
-    socket.on('message', msg => {
-      this.message_state.chatMessages.push(msg)
-      this.updateChat()
-    })
-  }
-
-  componentWillUnmount () {
-    socket.off('connect')
-    socket.off('disconnect')
-    socket.off('message')
-  }
-
-  onConnectionStateUpdate () {
-    this.setState({
-      connected: socket.connected,
-      currentTransport: socket.connected ? socket.io.engine.transport.name : '-'
-    })
-    if (socket.connected) {
-      socket.io.engine.on('upgrade', () => this.onUpgrade())
-    } else {
-      socket.io.engine.off('upgrade')
-    }
-  }
-
-  onMessage (content) {
-    this.setState({
-      lastMessage: content
-    })
-  }
-
-  onUpgrade () {
-    this.setState({
-      currentTransport: socket.io.engine.transport.name
-    })
-  }
-
-  updateChat () {
-    this.setState(this.message_state.chatMessages)
-  }
-
-  sendMessage (data) {
-    socket.emit('message', data)
-    this.chatMessage = ''
-  }
-
-  render () {
-    const chatMessages = this.message_state.chatMessages.map(chatMessage => (
-      <Text
-        onValueChange={{}}
-        style={{ padding: 10, fontSize: 24 }}
-        key={chatMessage}
-      >
-        {chatMessage}
-      </Text>
-    ))
-    return (
-      <>
-        <StatusBar barStyle='dark-content' backgroundColor={'transparent'} />
-        <SafeAreaView style={styles.container}>
-          <ScrollView>{chatMessages}</ScrollView>
-          <View style={styles.bottomView}>
-            <TextInput
-              style={styles.txtInput}
-              placeholder='Digite...'
-              onChangeText={text => (this.chatMessage = text)}
-              //onChangeText={(text) => this.setState({text})}
-              //value = {this.clear_textimput.text}
-            />
-            <TouchableOpacity
-              onPress={() => this.sendMessage(this.chatMessage)}
-              style={styles.btn}
-            >
-              <Text style={styles.btnTxt}>Enviar</Text>
-            </TouchableOpacity>
-          </View>
-        </SafeAreaView>
-      </>
-    )
-  }
-}
-*/
-
 export default function Chat (component) {
   const [value, setValue] = useState('');
   const [messages, setMessages] = useState([]);
   const [num, setNum] = useState(0);
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState();
+
+  
   const getUsername = async () => {
     try {
       var value = await AsyncStorage.getItem('USERNAME')
@@ -133,7 +31,7 @@ export default function Chat (component) {
         // value previously stored
       }
     } catch(e) {
-      // error reading value
+      setUsername('temp')
     }
   }
 

@@ -9,10 +9,12 @@ import Chat from '../screens/chat.js'
 import Profile from '../screens/profile.js'
 import Cadastro from '../screens/cadastro.js'
 import CadastroGoogle from '../screens/cadastroGoogle.js'
+import Friendlist from '../screens/friendlist.js'
 
 
 const Stack = createStackNavigator();
-const Stack2 = createStackNavigator();
+const Drawer = createDrawerNavigator();
+const ChatStack = createStackNavigator();
 
 export default function Navigation(){
   return(
@@ -26,22 +28,50 @@ export default function Navigation(){
 function MainNavigatort({Component}) {
     return (
         <Stack.Navigator >
-          <Stack.Screen name="Login"  component={Login} />
-          <Stack.Screen name="Cadastro" component={Cadastro}/>
-          <Stack.Screen name="Cadastrar com google" component ={CadastroGoogle}/>
-          <Stack.Screen name="Home" component={Home}/>
+          <Stack.Screen 
+          name="Login"  
+          component={Login} 
+          options={{headerShown: false}}
+          />
+          <Stack.Screen 
+          name="Home" 
+          component={Home}
+          options={{headerShown: false}}
+          />
         </Stack.Navigator>
     )
 }
 
 function Home({Component}) {
     return (
-        <Stack2.Navigator>
-          <Stack2.Screen 
+        <Drawer.Navigator>
+          <Drawer.Screen
+          name = "Lista de amigos"
+          component = {Friendlist}
+          //opition={{headerShown: false}}
+          />
+          <Drawer.Screen
+          name = "Perfil"
+          component = {Profile}
+          //opition={{headerShown: false}}
+          />
+          <Drawer.Screen 
           name ="Chat" 
           component={Chat}
-          options={{headerShown: false}}
+          //options={{headerShown: false}}
           />
-        </Stack2.Navigator>
+        </Drawer.Navigator>
+    )
+  }
+
+  function ChatStackFunction({Component}) {
+    return (
+        <ChatStack.Navigator>
+          <ChatStack.Screen 
+          name ="Chat" 
+          component={Chat}
+          //options={{headerShown: false}}
+          />
+        </ChatStack.Navigator>
     )
   }

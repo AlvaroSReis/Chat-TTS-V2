@@ -8,7 +8,8 @@ import {
   StatusBar,
   Image,
   Button,
-  Alert
+  Alert,
+  LogBox 
 } from 'react-native';
 import * as Google from 'expo-auth-session/providers/google';
 
@@ -16,82 +17,88 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { useNavigation } from '@react-navigation/native';
 import userhandler from '../services/userhandler.js';
-function apiGetData(username, senha) {
-  return userhandler.get(`/login/${username}&${senha}`)
-}
 
+LogBox.ignoreLogs(["EventEmitter.removeListener"]);
 
-
-export default function Login( Component) {
+export default function Login(Component) {
 
   const [username, setUsername] = useState('');
   var dados_recebidos;
   var dados_mapeados;
   var value;
   var resp;
+  var temp;
 
   const navigation = useNavigation();
   const [accessToken, setAccessToken] = useState();
   const [userInfo, setUserInfo] = useState();
   const [message, setMessage] = useState();
+  const [fullResp, setFullResp] = useState();
 
 
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId: "525544504469-7c7oovtievi6a5d9pksb9p6o4j82t2g8.apps.googleusercontent.com",
     expoClientId: "525544504469-9iefml1kotrlsifshjeof4quhifu9ttq.apps.googleusercontent.com",
+    webClientId: "525544504469-uf64b8vmcmqp2flblq5hela7sjnjd1bg.apps.googleusercontent.com",
+    scopes:["profile", "email"]
   });
 
   React.useEffect(() => {
-  setMessage(JSON.stringify(response));
-  if (response?.type === "success") {
-    console.log("sucess")
-    setAccessToken(response.authentication.accessToken);
+    if (response) {
+      setMessage(JSON.stringify(response));
+      if (response?.type === "success") {
+        setAccessToken(response.authentication.accessToken);
+      }
+    }
+  }, [response]);
+
+
+  async function getUserData() {
+    let userInfoResponse = await fetch("https://www.googleapis.com/userinfo/v2/me", {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    })
+    userInfoResponse.json().then(data => {
+      setUserInfo(data)
+      
+    });
   }
-}, [response]);
 
-async function getUserData() {
-  let userInfoResponse = await fetch("https://www.googleapis.com/userinfo/v2/me", {
-    headers: { Authorization: `Bearer ${accessToken}` }
-  })
-  userInfoResponse.json().then(data => {
-    setUserInfo(data);
-  });
-}
+  async function saveUserData() {
+    try {
+      Promise.all(
+        AsyncStorage.setItem('USERNAME', username)),
+        AsyncStorage.setItem('NAME', userInfo.name),
+        AsyncStorage.setItem('EMAIL', userInfo.email),
+        console.log(AsyncStorage.getItem('USERNAME'))
+        console.log('sucess saving')
+    } catch {
+      //error
+    }
+  }
 
-async function saveUserData() {
-  Promise.all(
-    AsyncStorage.setItem('USERNAME', username),
-    AsyncStorage.setItem('NAME', userInfo.name),
-    AsyncStorage.setItem('EMAIL', userInfo.email))
-}
+  function showUserInfo() {
+    if (userInfo) {
+      return (
+        <View style={styles.userInfo}>
+          <Image source={{ uri: userInfo.picture }} style={styles.profilePic} />
+          <Text>Welcome {userInfo.name}</Text>
+          <Text>{userInfo.email}</Text>
+        </View>
+      );
+    }
+  }
 
-async function getUsername() {
-  let usernameQuery = await userhandler.get('/username/' + userInfo.email)
-    usernameQuery.json().then(data => {
-    setUsername(data.username);
-  });
-}
-
-
+ 
   return (
-    <View style= {styles.container}>
+    <View style={styles.container}>
+      {showUserInfo()}
+
       <TouchableOpacity style={styles.btnLogin}
-      onPress={accessToken ? 
-        () => {
-          console.log('Handling promises')
-          try {
-              Promise.all(getUserData().then( 
-              getUsername()).then(
-              saveUserData() ).then(
-              navigation.navigate('Home')))
-          }catch(e) {
-             console.log('e')
-             Alert.alert('Aguarde')
-          }
-            
-         } : () => { promptAsync({ showInRecents: true }) }}
-    ><Text  style={styles.loginText}>{accessToken ? "Prosseguir" : "Logar"}</Text></TouchableOpacity>
-    <StatusBar style="auto" />
+       // onPress={() => { promptAsync({ showInRecents: true }) }}
+       onPress={accessToken ? getUserData
+          : () => { promptAsync();}}
+      ><Text style={styles.loginText}>{accessToken ? "Prosseguir" : "Logar"}</Text></TouchableOpacity>
+      <StatusBar style="auto" />
     </View>
   )
 
@@ -175,10 +182,10 @@ async function getUsername() {
         </View>
   )
   */
-    
-  }
 
-  
+}
+
+
 /*
 
           <TouchableOpacity
@@ -237,141 +244,140 @@ async function getUsername() {
   
  */
 
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center'
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold'
+  },
+  separator: {
+    marginVertical: 30,
+    height: 1,
+    width: '80%'
+  },
+  label: {
+    fontSize: 24
+  },
+  input: {
+    width: '90%',
+    height: 50,
+    borderWidth: 1,
+    borderRadius: 10,
+    borderColor: '#1010a0',
+    fontSize: 17,
+    marginTop: 10,
+    marginBottom: 30,
+    padding: 10,
+    paddingLeft: 25,
+    paddingRight: 25,
+    bottom: 0
+  },
+  btn: {
+    width: '80%',
+    backgroundColor: '#204cfa',
+    height: 45,
+    marginBottom: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2
     },
-    title: {
-      fontSize: 20,
-      fontWeight: 'bold'
+    shadowOpacity: 0.25
+  },
+  btnTxt: {
+    color: '#ffffff',
+    fontSize: 20
+  },
+  userInfo: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  profilePic: {
+    width: 70,
+    height: 70
+  },
+  btnLogin: {
+    width: '80%',
+    backgroundColor: '#204cfa',
+    height: 45,
+    marginBottom: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+    elevation: 5,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2
     },
-    separator: {
-      marginVertical: 30,
-      height: 1,
-      width: '80%'
-    },
-    label: {
-      fontSize: 24
-    },
-    input: {
-      width: '90%',
-      height: 50,
-      borderWidth: 1,
-      borderRadius: 10,
-      borderColor: '#1010a0',
-      fontSize: 17,
-      marginTop: 10,
-      marginBottom: 30,
-      padding: 10,
-      paddingLeft: 25,
-      paddingRight: 25,
-      bottom: 0
-    },
-    btn: {
-      width: '80%',
-      backgroundColor: '#204cfa',
-      height: 45,
-      marginBottom: 10,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 10,
-      elevation: 5,
-      shadowColor: '#000',
-      shadowOffset: {
-        width: 0,
-        height: 2
-      },
-      shadowOpacity: 0.25
-    },
-    btnTxt: {
-      color: '#ffffff',
-      fontSize: 20
-    },
-    userInfo: {
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    profilePic: {
-      width: 70,
-      height: 70
-    },
-    btnLogin: {
-      width: '80%',
-      backgroundColor: '#204cfa',
-      height: 45,
-      marginBottom: 30,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderRadius: 10,
-      elevation: 5,
-      shadowColor: '#000',
-      shadowOffset: {
-        width: 0,
-        height: 2
-      },
-      shadowOpacity: 0.25
-    },
-    loginText: {
-      fontStyle: 'normal',
-      fontWeight: 'normal',
-      fontSize: 15.75,
-      lineHeight: 24,
-      display: 'flex',
-      alignItems: 'center',
-      textAlign: 'center',
-      letterSpacing: 20, // usar styles components
-      color: '#fff'
-    }
-  });
+    shadowOpacity: 0.25
+  },
+  loginText: {
+    fontStyle: 'normal',
+    fontWeight: 'normal',
+    fontSize: 15.75,
+    lineHeight: 24,
+    display: 'flex',
+    alignItems: 'center',
+    textAlign: 'center',
+    letterSpacing: 20, // usar styles components
+    color: '#fff'
+  }
+});
 
 
-  /*
+/*
 /*onPress={() => { promptAsync({ showInRecents: true })
-      .then( async () => await getUserData(),
-      console.log('user data got'))
-      .then( async (resp) => await 
-       userhandler.get('/username/' + userInfo.email),
-       console.log('query point'))
-      .then(
-        console.log('store point'),
-        async () => {
-          try {
-            var value = await AsyncStorage.getItem('USERNAME')
-            if(value !== null) {
-              console.log(value)
-              // value previously stored
-            }
-          } catch(e) {
+    .then( async () => await getUserData(),
+    console.log('user data got'))
+    .then( async (resp) => await 
+     userhandler.get('/username/' + userInfo.email),
+     console.log('query point'))
+    .then(
+      console.log('store point'),
+      async () => {
+        try {
+          var value = await AsyncStorage.getItem('USERNAME')
+          if(value !== null) {
+            console.log(value)
+            // value previously stored
+          }
+        } catch(e) {
+          console.log(e)
+          // error reading value
+        }
+      },
+      async () => {
+        try {
+          var value2 = await AsyncStorage.getItem('NAME')
+          if(value2 !== null) {
+            console.log(value2)
+            // value previously stored
+          }
+        } catch(e) {
+          console.log(e)
+          // error reading value
+        }
+      },
+      async () => {
+        try {
+          var value3 = await AsyncStorage.getItem('EMAIL')
+          if(value3 !== null) {
+            console.log(value3)
             console.log(e)
-            // error reading value
+            // value previously stored
           }
-        },
-        async () => {
-          try {
-            var value2 = await AsyncStorage.getItem('NAME')
-            if(value2 !== null) {
-              console.log(value2)
-              // value previously stored
-            }
-          } catch(e) {
-            console.log(e)
-            // error reading value
-          }
-        },
-        async () => {
-          try {
-            var value3 = await AsyncStorage.getItem('EMAIL')
-            if(value3 !== null) {
-              console.log(value3)
-              console.log(e)
-              // value previously stored
-            }
-          } catch(e) {
-            // error reading value
-          }
-        },
-        //navigation.navigate('Home')
-        )}}*/
-  
+        } catch(e) {
+          // error reading value
+        }
+      },
+      //navigation.navigate('Home')
+      )}}*/

@@ -7,10 +7,8 @@ import { createStackNavigator } from '@react-navigation/stack';
 import Login from '../screens/login.js'
 import Chat from '../screens/chat.js'
 import Profile from '../screens/profile.js'
-import Cadastro from '../screens/cadastro.js'
-import CadastroGoogle from '../screens/cadastroGoogle.js'
 import Friendlist from '../screens/friendlist.js'
-
+import Sair from '../screens/sair.js'
 
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -19,13 +17,13 @@ const ChatStack = createStackNavigator();
 export default function Navigation(){
   return(
     <NavigationContainer>
-      <MainNavigatort/>
+      <MainNavigator/>
     </NavigationContainer>
   )
 }
 
 
-function MainNavigatort({Component}) {
+function MainNavigator({Component}) {
     return (
         <Stack.Navigator >
           <Stack.Screen 
@@ -58,6 +56,11 @@ function Home({Component}) {
           <Drawer.Screen 
           name ="Chat" 
           component={Chat}
+          //options={{headerShown: false}}
+          />
+          <Drawer.Screen 
+          name ="Sair" 
+          component={Sair}
           //options={{headerShown: false}}
           />
         </Drawer.Navigator>

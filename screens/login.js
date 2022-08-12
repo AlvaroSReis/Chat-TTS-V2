@@ -1,15 +1,9 @@
-import React, { Component, useState } from 'react'
+import React, { Component, useEffect, useLayoutEffect, useState } from 'react'
 import {
-  StyleSheet,
   Text,
   View,
-  TextInput,
   TouchableOpacity,
   StatusBar,
-  Image,
-  Button,
-  Alert,
-  LogBox 
 } from 'react-native';
 import * as Google from 'expo-auth-session/providers/google';
 
@@ -18,18 +12,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import auth from '@react-native-firebase/auth';
 import { useNavigation } from '@react-navigation/native';
-import userhandler from '../services/userhandler.js';
 
-LogBox.ignoreLogs(["EventEmitter.removeListener"]);
+import styles from '../styles/styles.js'
 
 export default function Login(Component) {
-
-  const [username, setUsername] = useState('');
-  var dados_recebidos;
-  var dados_mapeados;
-  var value;
-  var resp;
-  var temp;
 
   const navigation = useNavigation();
   const [accessToken, setAccessToken] = useState();
@@ -38,6 +24,12 @@ export default function Login(Component) {
   const [message, setMessage] = useState();
   const [authStatus, setAuthStatus] = useState(false);
 
+  useLayoutEffect(() => {
+    const unsubscribe = navigation.addListener("focus", () => {
+      setAccessToken("");
+      setIdToken("");
+    })
+  })
 
 
   const [request, response, promptAsync] = Google.useAuthRequest({
@@ -47,7 +39,7 @@ export default function Login(Component) {
     scopes:["profile", "email"]
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (response) {
       setMessage(JSON.stringify(response));
       if (response?.type === "success") {
@@ -58,9 +50,13 @@ export default function Login(Component) {
     
   }, [response]);
 
+  //useEffect(() => {
+  //  if (accessToken){
+  //    getUserData()
+  //  }
+  //})
 
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (authStatus === true) {
       navigation.navigate('Home')
     }
@@ -112,93 +108,3 @@ export default function Login(Component) {
   )
 
 }
-
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold'
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%'
-  },
-  label: {
-    fontSize: 24
-  },
-  input: {
-    width: '90%',
-    height: 50,
-    borderWidth: 1,
-    borderRadius: 10,
-    borderColor: '#1010a0',
-    fontSize: 17,
-    marginTop: 10,
-    marginBottom: 30,
-    padding: 10,
-    paddingLeft: 25,
-    paddingRight: 25,
-    bottom: 0
-  },
-  btn: {
-    width: '80%',
-    backgroundColor: '#204cfa',
-    height: 45,
-    marginBottom: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 10,
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.25
-  },
-  btnTxt: {
-    color: '#ffffff',
-    fontSize: 20
-  },
-  userInfo: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  profilePic: {
-    width: 70,
-    height: 70
-  },
-  btnLogin: {
-    width: '80%',
-    backgroundColor: '#204cfa',
-    height: 45,
-    marginBottom: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 10,
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2
-    },
-    shadowOpacity: 0.25
-  },
-  loginText: {
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    fontSize: 15.75,
-    lineHeight: 24,
-    display: 'flex',
-    alignItems: 'center',
-    textAlign: 'center',
-    letterSpacing: 20, // usar styles components
-    color: '#fff'
-  }
-});

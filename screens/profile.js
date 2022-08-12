@@ -1,20 +1,14 @@
 import React, { Component, useState } from 'react'
 import {
-    StyleSheet,
     Text,
     View,
-    TextInput,
-    TouchableOpacity,
-    StatusBar,
-    Image,
-    Button,
-    Alert
 } from 'react-native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import styles from '../styles/styles.js'
+
 import { useNavigation } from '@react-navigation/native';
-import userhandler from '../services/userhandler.js';
 
 export default function Profile() {
     const [email, setEmail] = useState();
@@ -55,6 +49,7 @@ export default function Profile() {
     )
 }
 
+/*
 const styles = StyleSheet.create({
     container: {
         flex: 1,
@@ -143,3 +138,5 @@ const styles = StyleSheet.create({
         color: '#fff'
       }
 });
+
+*/

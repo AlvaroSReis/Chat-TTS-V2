@@ -1,41 +1,42 @@
 {
   "project_info": {
-    "project_number": "826522083669",
-    "project_id": "chat-tts--auth",
-    "storage_bucket": "chat-tts--auth.appspot.com"
+    "project_number": "525544504469",
+    "firebase_url": "https://chat-tts-auth-default-rtdb.firebaseio.com",
+    "project_id": "chat-tts-auth",
+    "storage_bucket": "chat-tts-auth.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:826522083669:android:634cd3c75bd7e3396b4fdc",
+        "mobilesdk_app_id": "1:525544504469:android:68fd1c410e8f5e1cd46f9c",
         "android_client_info": {
           "package_name": "com.chatttsv2"
         }
       },
       "oauth_client": [
         {
-          "client_id": "826522083669-a53arh85h4io0orkqgpsds4eho7n9cu6.apps.googleusercontent.com",
+          "client_id": "525544504469-7c7oovtievi6a5d9pksb9p6o4j82t2g8.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.chatttsv2",
-            "certificate_hash": "a9774f6a0d15f196178bf0f95ff71bb99edfc71a"
+            "certificate_hash": "f0db09ec02b2b65b9f672ee3171528644b50d81a"
           }
         },
         {
-          "client_id": "826522083669-q7id597f7fbp3qb5um1nhcb2s1sg3da3.apps.googleusercontent.com",
+          "client_id": "525544504469-uf64b8vmcmqp2flblq5hela7sjnjd1bg.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCfp_Nfd5Fl1LqD3XY8xzl4Jj1WTuQoWh8"
+          "current_key": "AIzaSyByasp_FvMKepp_4zozvs-nn26T4rqKudM"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "826522083669-na8ug9f6mmnu4k4vqi8lr44ljroctoub.apps.googleusercontent.com",
+              "client_id": "525544504469-9iefml1kotrlsifshjeof4quhifu9ttq.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

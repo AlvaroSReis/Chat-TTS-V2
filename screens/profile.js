@@ -17,8 +17,6 @@ import { useNavigation } from '@react-navigation/native';
 import userhandler from '../services/userhandler.js';
 
 export default function Profile() {
-
-    const [username, setUsername] = useState('');
     const [email, setEmail] = useState();
     const [name, setName] = useState();
 
@@ -32,19 +30,17 @@ export default function Profile() {
         Promise.all(
             setEmail(await AsyncStorage.getItem('EMAIL')),
             setName(await AsyncStorage.getItem('NAME')),
-            setUsername(await AsyncStorage.getItem('USERNAME'))
         ).then(showUserInfo())
         }catch(e){
-            console.log(e)
+            //console.log(e)
         }
     }
 
 
     function showUserInfo() {
-
         return (
             <View style={styles.userInfo}>
-                <Text>Bem vindo {username}</Text>
+                <Text>Bem vindo</Text>
                 <Text>{name}</Text>
                 <Text>{email}</Text>
             </View>
@@ -55,14 +51,6 @@ export default function Profile() {
     return (
         <View style={styles.container}>
             {showUserInfo()}
-            <TouchableOpacity style={styles.btnLogin}
-            //onPress={ () => AsyncStorage.clear()}
-            >
-                <Text style={styles.loginText}>
-                    Mudar nome de Usuario
-                </Text>
-            </TouchableOpacity>
-
         </View>
     )
 }

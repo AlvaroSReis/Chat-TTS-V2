@@ -9,12 +9,12 @@ import {
   TextInput,
   TouchableOpacity,
   Alert
-} from 'react-native'
+} from 'react-native';
 import { useNavigartion } from '@react-navigation/native';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import socket from '../services/service.js'
+import {chatService as socket} from '../services/chatService.js';
 
 export default function Chat (component) {
   const [value, setValue] = useState('');

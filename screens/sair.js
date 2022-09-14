@@ -1,6 +1,6 @@
 import * as React from 'react';
-import {useState, useEffect } from 'react';
-import {View, Text, TouchableOpacity} from 'react-native';
+import {useEffect } from 'react';
+import {View} from 'react-native';
 //handlers
 import { useNavigation } from '@react-navigation/native';
 
@@ -15,8 +15,6 @@ export default function Sair() {
 
   useEffect(() => navigation.navigate('Login'))
 
-      
-  
   return (
     <View style={styles.container}>
     </View>

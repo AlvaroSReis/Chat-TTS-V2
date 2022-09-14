@@ -6,6 +6,34 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       justifyContent: 'center'
     },
+    friendlistContainer:{
+      flex: 1,
+      position: 'relative'
+    },
+    friendBtn: {
+      width: '100%',
+      backgroundColor: '#204cfa',
+      height: 80,
+      marginBottom: 10,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: 10,
+      elevation: 5,
+      shadowColor: '#000',
+      shadowOffset: {
+        width: 0,
+        height: 2
+      },
+      shadowOpacity: 0.25
+    },
+    friendbtnTxt: {
+      color: '#ffffff',
+      fontSize: 20
+    },
+    friendtext:{
+      padding: 10,
+      fontSize: 24
+    },
     title: {
       fontSize: 20,
       fontWeight: 'bold'

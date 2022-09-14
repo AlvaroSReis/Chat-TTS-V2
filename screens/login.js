@@ -2,6 +2,7 @@ import React, { Component, useEffect, useLayoutEffect, useState } from 'react'
 import {
   Text,
   View,
+  Image,
   TouchableOpacity,
   StatusBar,
 } from 'react-native';
@@ -14,6 +15,8 @@ import auth from '@react-native-firebase/auth';
 import { useNavigation } from '@react-navigation/native';
 
 import styles from '../styles/styles.js'
+
+//import Constants from "expo-constants";
 
 export default function Login(Component) {
 
@@ -50,19 +53,6 @@ export default function Login(Component) {
     
   }, [response]);
 
-  //useEffect(() => {
-  //  if (accessToken){
-  //    getUserData()
-  //  }
-  //})
-
-  useEffect(() => {
-    if (authStatus === true) {
-      navigation.navigate('Home')
-    }
-
-   }
-  )
 
 
   async function getUserData() {
@@ -94,10 +84,10 @@ export default function Login(Component) {
     }
   }
 
- 
+ //<Text style={styles.label} > Acessar o Aplicativo</Text>
   return (
     <View style={styles.container}>
-      <Text style={styles.label} > Acessar o Aplicativo</Text>
+      <Image source={require('../assets/logo.png')} style={{padding: 10}}/>
       <TouchableOpacity style={styles.btnLogin}
        // onPress={() => { promptAsync({ showInRecents: true }) }}
        onPress={accessToken ? getUserData
